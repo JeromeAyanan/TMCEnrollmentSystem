@@ -1,5 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
+using System.Threading.Channels;
+using TMCEnrollmentSystem.Models;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Model;
 
 namespace TMCEnrollmentSystem.Models
 {
@@ -14,7 +18,7 @@ namespace TMCEnrollmentSystem.Models
 
         public DateTime DateApplied { get; set; } = DateTime.UtcNow;
         public EnrollmentStatus Status { get; set; } = EnrollmentStatus.Pending;
-
+       
         public ICollection<Document> Documents { get; set; } = new List<Document>();
     }
 

@@ -1,4 +1,6 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+using Microsoft.AspNetCore.Http;
 using TMCEnrollmentSystem.Models;
 
 namespace TMCEnrollmentSystem.ViewModels
@@ -12,6 +14,6 @@ namespace TMCEnrollmentSystem.ViewModels
         [Display(Name = "Upload Documents")]
         public List<IFormFile>? Documents { get; set; }
 
-        public List<Section>? Sections { get; set; }
+        public List<Section>? AvailableSections { get; set; } // This should be AvailableSections
     }
 }

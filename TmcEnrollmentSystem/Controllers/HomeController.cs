@@ -157,7 +157,7 @@ namespace TMCEnrollmentSystem.Controllers
 
             var viewModel = new EnrollmentViewModel
             {
-                Sections = await _context.Sections
+                AvailableSections = await _context.Sections  // Changed from Sections to AvailableSections
                     .Include(s => s.Course)
                     .ToListAsync()
             };
@@ -217,9 +217,10 @@ namespace TMCEnrollmentSystem.Controllers
                 return RedirectToAction("StudentDashboard");
             }
 
-            model.Sections = await _context.Sections.Include(s => s.Course).ToListAsync();
+            model.AvailableSections = await _context.Sections.Include(s => s.Course).ToListAsync(); // Changed here too
             return View(model);
         }
+
 
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> AdminDashboard()
@@ -311,3 +312,4 @@ namespace TMCEnrollmentSystem.Controllers
         }
     }
 }
+
