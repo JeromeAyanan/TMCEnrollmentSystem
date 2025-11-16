@@ -1,0 +1,41 @@
+﻿@model IEnumerable<TMCEnrollmentSystem.Models.Enrollment>
+
+<h2>Student Dashboard</h2>
+
+<a href="/User/Apply" class="btn btn-success mb-3">Apply for Enrollment</a>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Date Applied</th>
+            <th>Section</th>
+            <th>Course</th>
+            <th>Status</th>
+            <th>Documents</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var e in Model)
+        {
+            <tr>
+                <td>@e.DateApplied.ToLocalTime().ToString("yyyy-MM-dd")</td>
+                <td>@e.Section?.Name</td>
+                <td>@e.Section?.Course?.Title</td>
+                <td>@e.Status</td>
+                <td>
+                    @if (e.Documents != null && e.Documents.Any())
+                    {
+                        foreach (var doc in e.Documents)
+                        {
+                            <div><a href="@doc.FilePath" target="_blank">@doc.FileName</a></div>
+                        }
+                    }
+                    else
+                    {
+                        <span class="text-muted">No documents</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

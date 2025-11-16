@@ -1,0 +1,95 @@
+﻿@{
+    ViewData["Title"] = "Welcome to TMC Enrollment System";
+}
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg text-center p-5" style="max-width: 650px; border-radius: 20px; background: #e0f7fa;">
+        <img src="~/images/TMC-Logo.png" alt="TMC Logo" class="img-fluid mb-3" style="max-height: 180px; width: auto;">
+        <h1 class="mb-3" style="color: #003366; font-weight: bold;">Trinidad Municipal College (TMC)</h1>
+        <p class="mb-4" style="font-size: 1.1rem; color: #007acc;">
+            Welcome to the Enrollment System of Trinidad Municipal College!<br>
+            Here, you can login if you are a registered student or enroll as a new student.
+        </p>
+
+        <div class="d-flex justify-content-center gap-3 flex-wrap">
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary btn-lg px-5" style="background-color: #003366; border-color: #003366;">Login</a>
+            <a asp-controller="Account" asp-action="Register" class="btn btn-warning btn-lg px-5" style="background-color: #FFB400; border-color: #FFB400; color: #000;">Register</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(135deg, #b3e5fc, #e0f7fa);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        margin: 0;
+        padding: 0;
+    }
+
+    .card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        border: none;
+    }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+    a.btn:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+        transition: all 0.3s ease;
+    }
+
+    /* Fixed media query syntax */
+    @@media (max-width: 576px) {
+        .card {
+            max-width: 100%;
+            padding: 20px;
+            margin: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            margin-bottom: 10px;
+        }
+
+        .d-flex.justify-content-center.gap-3 {
+            gap: 10px !important;
+        }
+    }
+
+    /* Additional responsive improvements */
+    @@media (max-width: 768px) {
+        .card {
+            max-width: 90%;
+            padding: 30px;
+        }
+
+        h1 {
+            font-size: 1.8rem;
+        }
+
+        p {
+            font-size: 1rem;
+        }
+    }
+
+    /* TMC brand colors */
+    .btn-primary {
+        background-color: #003366 !important;
+        border-color: #003366 !important;
+    }
+
+    .btn-warning {
+        background-color: #FFB400 !important;
+        border-color: #FFB400 !important;
+        color: #000 !important;
+    }
+
+        .btn-primary:hover,
+        .btn-warning:hover {
+            filter: brightness(90%);
+        }
+</style>

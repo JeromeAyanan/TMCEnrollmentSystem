@@ -1,0 +1,67 @@
+﻿@model IEnumerable<TMCEnrollmentSystem.Models.Enrollment>
+
+@{
+    ViewData["Title"] = "Manage Enrollments";
+}
+
+<div class="container">
+    <h2>Manage Enrollment Applications</h2>
+
+    <div class="card mt-4">
+        <div class="card-body">
+            @if (Model.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>Student</th>
+                                <th>Student ID</th>
+                                <th>Section</th>
+                                <th>Date Applied</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var enrollment in Model)
+                            {
+                                <tr>
+                                    <td>@enrollment.Student?.FullName</td>
+                                    <td>@enrollment.StudentId</td>
+                                    <td>@enrollment.Section?.Name</td>
+                                    <td>@enrollment.DateApplied.ToString("MMM dd, yyyy")</td>
+                                    <td>
+                                        <span class="badge @(enrollment.Status == TMCEnrollmentSystem.Models.EnrollmentStatus.Approved ? "bg-success" :
+                                                                                                        enrollment.Status == TMCEnrollmentSystem.Models.EnrollmentStatus.Rejected ? "bg-danger" : "bg-warning")">
+                                    @enrollment.Status
+                                </span>
+                            </td>
+                            <td>
+                                @if (enrollment.Status == TMCEnrollmentSystem.Models.EnrollmentStatus.Pending)
+                                        {
+                                            <form asp-action="UpdateEnrollmentStatus" method="post" class="d-inline">
+                                                <input type="hidden" name="id" value="@enrollment.Id" />
+                                                <button type="submit" name="status" value="Approved" class="btn btn-success btn-sm">Approve</button>
+                                                <button type="submit" name="status" value="Rejected" class="btn btn-danger btn-sm">Reject</button>
+                                            </form>
+                                        }
+                                        <a href="@Url.Action("EnrollmentDetails", new { id = enrollment.Id })" class="btn btn-info btn-sm">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <p class="text-muted">No enrollment applications found.</p>
+            }
+        </div>
+    </div>
+
+    <div class="mt-3">
+        <a href="@Url.Action("AdminDashboard")" class="btn btn-outline-secondary">Back to Dashboard</a>
+    </div>
+</div>

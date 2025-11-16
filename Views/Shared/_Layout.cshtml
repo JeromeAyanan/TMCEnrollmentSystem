@@ -1,0 +1,70 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<TMCEnrollmentSystem.Models.ApplicationUser> SignInManager
+@inject UserManager<TMCEnrollmentSystem.Models.ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - TMC Enrollment System</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" />
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">TMC Enrollment</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/Admin">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Admin/Users">Users</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Admin/CreateCourse">Create Course</a></li>
+                    }
+
+                    @if (User.IsInRole("Instructor"))
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/Instructor">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Instructor/EnterGrade">Enter Grades</a></li>
+                    }
+
+                    @if (User.IsInRole("User"))
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/User">Dashboard</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/User/Apply">Apply Enrollment</a></li>
+                    }
+                </ul>
+
+                <ul class="navbar-nav">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item"><span class="nav-link">Hello @UserManager.GetUserAsync(User).Result?.FullName</span></li>
+                        <li class="nav-item">
+                            <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                <button class="btn btn-link nav-link" type="submit">Logout</button>
+                            </form>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item"><a class="nav-link" href="/Account/Login">Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/Account/Register">Register</a></li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

@@ -1,0 +1,22 @@
+﻿@{
+    ViewData["Title"] = "Welcome to TMC Enrollment System";
+}
+
+<div class="text-center">
+    <h1 class="display-4">Welcome to TMC Enrollment System</h1>
+    <p>Manage your enrollments efficiently and effectively.</p>
+
+    @if (!User.Identity.IsAuthenticated)
+    {
+        <div class="mt-4">
+            <a href="@Url.Action("Login")" class="btn btn-primary btn-lg me-3">Login</a>
+            <a href="@Url.Action("Register")" class="btn btn-outline-primary btn-lg">Register</a>
+        </div>
+    }
+    else
+    {
+        <div class="mt-4">
+            <a href="@Url.Action("StudentDashboard")" class="btn btn-success btn-lg">Go to Dashboard</a>
+        </div>
+    }
+</div>

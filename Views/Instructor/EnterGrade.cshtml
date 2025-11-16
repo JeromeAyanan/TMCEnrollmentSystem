@@ -1,0 +1,31 @@
+﻿@model TMCEnrollmentSystem.Models.Grade
+
+<h2>Enter Student Grades</h2>
+
+<form asp-action="EnterGrade" method="post">
+    <div class="mb-3">
+        <label asp-for="StudentUserId" class="form-label"></label>
+        <input asp-for="StudentUserId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="SubjectId" class="form-label"></label>
+        <input asp-for="SubjectId" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Score" class="form-label"></label>
+        <input asp-for="Score" class="form-control" type="number" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Remarks" class="form-label"></label>
+        <input asp-for="Remarks" class="form-control" />
+    </div>
+
+    <button class="btn btn-primary">Submit Grade</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
